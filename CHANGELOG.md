@@ -4,6 +4,52 @@ Components are versioned independently (docs/design.md §5). Entries name the co
 
 ## Unreleased
 
+## v0.4.0 — 2026-12-02
+
+Everything between v0.3.0 and this heading, tested together: unit, contract, conformance and output tests,
+`bin/check-residue --history`, and the second-environment test (`e2e/kind/run.sh --ref main`: PASSED, clone to first findings 127 s,
+`e2e/kind/last-pass.json`). Each component is also tagged `<component>/vX.Y.Z`. Highlights: language-neutral
+contracts and a black-box conformance suite; Go implementations of every collector, the CLI, the runner, the ledger
+and the scorecard next to the Python ones (Python stays the default everywhere; a `command` job or
+`runner.implementations` selects Go, docs/go.md); the identity collector no longer crashes on a never-seen overlay
+peer (the people-pillar controls it feeds were going stale); notes / memory prose is no longer reported as a
+credential (`people.agent-memory-clean`).
+
+**Upgrade**: no configuration change is needed and no contract changed incompatibly (findings/v1.2 as in v0.3.0).
+Upgrade the **hubs** first, then the sites, as usual. The `sp` command is now the Go CLI (`SP_CLI=python` switches the
+day-to-day commands back to `cli/sp.py`); `sp run` still runs the jobs through the Python runner. Install with this
+release's installer (`git checkout v0.4.0 && bin/sp-install DIR`). The runner image built from the release commit
+reports `dev-g<commit>` as its release (the image workflow builds per commit, not per tag); compare the commit.
+
+| component | version |
+|---|---|
+| `cli` | 0.4.0 |
+| `collectors/agent-claude-code` | 0.3.0 |
+| `collectors/cloud` | 0.3.0 |
+| `collectors/codehost-gitea` | 0.2.0 |
+| `collectors/codehost-github` | 0.2.0 |
+| `collectors/detection` | 0.2.0 |
+| `collectors/exposure` | 0.5.0 |
+| `collectors/host-sbom` | 0.2.0 |
+| `collectors/host` | 0.4.0 |
+| `collectors/identity` | 0.2.1 |
+| `collectors/k8s` | 0.4.0 |
+| `collectors/secrets-files` | 0.3.1 |
+| `collectors/vuln-intel` | 0.5.0 |
+| `core` | 0.10.0 |
+| `deploy` | 0.5.0 |
+| `detections` | 0.2.2 |
+| `events` | 0.2.0 |
+| `generators` | 0.7.0 |
+| `internal/ledger` | 0.1.0 |
+| `runner` | 0.11.0 |
+| `scorecard` | 0.5.0 |
+| `sdk` | 0.5.0 |
+
+- **bin/check-residue allowlist**: the product's own repository as `gh attestation verify` takes it
+  (`MIERAI/security-platform` and its release workflow, docs/install.md) is no longer reported as residue by
+  `bin/check-residue --history`.
+
 - **collectors/secrets-files 0.3.1** (the target-side `scan.py`, shared by the Python and Go collectors): a notes /
   memory line counts as holding a credential only when a keyword is followed by a VALUE - 8+ ASCII credential
   characters ending at white space or punctuation, or alone in parentheses - the rule the agent-claude-code collector
