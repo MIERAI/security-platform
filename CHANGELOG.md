@@ -12,6 +12,7 @@ Components are versioned independently (docs/design.md §5). Entries name the co
   `secret.credential_in_notes` (high) and failed `people.agent-memory-clean`, while the agent collector found nothing
   in the same files. The un-separated form (`密码 abc123;`) is unchanged. Conformance `metadata-only-local-scan` has
   such prose lines next to the one real value.
+
 - **collectors/identity 0.2.1** (Python and Go): Go's zero time (`0001-01-01T00:00:00Z`, which `tailscale status
   --json` prints as `LastSeen` of a peer this node has never seen) is an unknown time. The Python collector crashed on
   it (`OverflowError: mktime argument out of range` on macOS: no document, every people-pillar control fed by the
