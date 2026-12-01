@@ -74,7 +74,7 @@ func assertClean(t *testing.T, o runOut) {
 			return err
 		}
 		data, err := os.ReadFile(p)
-		for _, secret := range []string{"collector-secret", "collector-session", "ASIACOLLECTORTEST000"} {
+		for _, secret := range []string{"collector-secret", "collector-session", "fake-collector-key-id"} {
 			if strings.Contains(string(data), secret) {
 				t.Errorf("%s holds credential material", p)
 			}

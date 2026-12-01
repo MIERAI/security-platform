@@ -61,7 +61,7 @@ class FakeAWS(BaseHTTPRequestHandler):
 
     def creds(self):
         exp = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() + 3600))
-        return (f"<Credentials><AccessKeyId>ASIAFAKE{len(self.state['calls']):08d}</AccessKeyId><SecretAccessKey>{FAKE_SECRET}"
+        return (f"<Credentials><AccessKeyId>fake-key-id-{len(self.state['calls']):08d}</AccessKeyId><SecretAccessKey>{FAKE_SECRET}"
                 f"</SecretAccessKey><SessionToken>{FAKE_SESSION}</SessionToken><Expiration>{exp}</Expiration></Credentials>")
 
     def do_POST(self):

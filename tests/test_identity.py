@@ -172,7 +172,7 @@ class TailscaleAdapter(unittest.TestCase):
         d = tempfile.mkdtemp()
         try:
             sec = os.path.join(d, "client.secret")
-            open(sec, "w").write("tskey-client-NEVER-LOGGED\n")
+            open(sec, "w").write("fake-oauth-client-secret\n")
             os.chmod(sec, 0o644)
             cfg = {"type": "tailscale", "oauth_client_id": "cid", "oauth_client_secret_file": sec}
             t = idp.Tailscale(cfg)
@@ -187,7 +187,7 @@ class TailscaleAdapter(unittest.TestCase):
                 "/tailnet/-/users": {"users": [{"loginName": "u@example.com", "role": "owner"}]},
                 "/tailnet/-/acl": {"acls": [{"action": "accept", "src": ["*"], "dst": ["*:*"]}]}}[path]
             s = t.collect()
-            self.assertEqual(seen, [("cid", "tskey-client-NEVER-LOGGED")])
+            self.assertEqual(seen, [("cid", "fake-oauth-client-secret")])
             self.assertEqual(s["covered"], ["identity-provider:tailscale"])
             self.assertEqual(s["policies"][0]["value"], True)
             self.assertNotIn("NEVER-LOGGED", json.dumps(s))
