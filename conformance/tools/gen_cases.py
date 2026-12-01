@@ -2609,7 +2609,10 @@ def secrets_cases():
         "home/.config/rclone/rclone.conf": ("[remote]\ntype = s3\nsecret_access_key = " + can[7] + "\n", "0600"),
         "home/.kube/config": ("apiVersion: v1\nclusters:\n- cluster: {server: https://k.example}\nusers:\n- user:\n"
                               "    client-key-data: " + can[8] + "\n", "0644"),
-        "home/notes/MEMORY.md": ("the db password: " + can[9] + "\nstored in the vault, value not written here\n", "0600"),
+        # one value; then a keyword followed by prose, a file mode, a host name and a command: not values
+        "home/notes/MEMORY.md": ("the db password: " + can[9] + "\nstored in the vault, value not written here\n"
+                                 "router 密码=管理密码,用户提供\ntoken(0600, read at start)\nSecret(host→db) swapped first\n"
+                                 "TOKEN=$(gh auth token)\npassword = same as the admin UI\n", "0600"),
         "home/.netrc": ("machine example login u password " + can[10] + "\n", "0600"),
         "home/.secrets/db": (can[11] + "\n", "0600"),
     }
@@ -2638,11 +2641,12 @@ def secrets_cases():
                                F("secret-file:lab:~/.kube/config", "secret.permissions_too_open", "high"),
                                F("secret-file:lab:~/.kube/config", "secret.kubeconfig_embedded_client_key", "medium"),
                                F("secret-file:lab:~/notes/MEMORY.md", "secret.credential_in_notes", "high", layer="ai-agents",
-                                 title={"$regex": "^1 line"})]}}},
+                                 title={"$regex": "^1 line\\(s\\) "})]}}},
                        {"json": "run/raw/secrets-files/lab.json", "subset": {"$contains": [
                            {"path": "~/work/.env", "kind": "dotenv", "mode": "0o640", "vars": 1},
                            {"path": "~/.ssh/id_conformance", "kind": "private-key", "passphrase": True, "format": "pem"},
-                           {"path": "~/.secrets/db", "kind": "secret-file", "mode": "0o600"}]}},
+                           {"path": "~/.secrets/db", "kind": "secret-file", "mode": "0o600"},
+                           {"path": "~/notes/MEMORY.md", "kind": "notes", "credential_like_lines": 1}]}},
                        {"json": "run/raw/secrets-files/lab.json", "subset": {"$not_contains": [
                            {"path": "~/skip/.env"}, {"path": "~/work/.env.example"}, {"path": "~/work/node_modules/pkg/.env"},
                            {"path": "~/infra/.terraform/terraform.tfstate"}]}},

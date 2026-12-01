@@ -27,7 +27,13 @@ EXCL_DIRS = {"node_modules", ".git", "venv", ".venv", "__pycache__", "Caches", "
              "proc", "go-build", ".npm", ".rustup", ".cargo", "Library", "snap", ".local"}
 excl = [expand(e) for e in cfg.get("exclude", [])]
 maxdepth = cfg.get("maxdepth", 5)
-CRED_LINE = re.compile(r"((密码|口令|password|passwd|pwd|token|secret)\s*[:=：（(]\s*[^\s`<$]{3,}"
+# a credential VALUE after a keyword, as the agent-claude-code collector reads memory files: 8+ ASCII credential
+# characters ending at white space or punctuation ("password: Tr0ub4dor&3"), or the same alone in parentheses
+# ("secret(Tr0ub4dor&3)"). A keyword followed by prose is not a value: "密码=管理密码", "token(0600, read at start)",
+# "Secret(host->db) swapped first", "TOKEN=$(gh auth token)".
+_CRED_VALUE = r"[A-Za-z0-9!@#%^&*._+/=-]{8,}"
+CRED_LINE = re.compile(r"((密码|口令|password|passwd|pwd|token|secret)\s*[:=：]\s*" + _CRED_VALUE + r"(?![^\s,;)）。，])"
+                       r"|(密码|口令|password|passwd|pwd|token|secret)\s*[（(]\s*" + _CRED_VALUE + r"\s*[)）]"
                        r"|(密码|口令)\s+[A-Za-z0-9!@#%^&*._-]{3,}\s*[;；,，)）])", re.I)
 
 

@@ -69,7 +69,7 @@
    "mode": "0644"
   },
   "home/notes/MEMORY.md": {
-   "text": "the db password: conformance-canary-value-09\nstored in the vault, value not written here\n",
+   "text": "the db password: conformance-canary-value-09\nstored in the vault, value not written here\nrouter 密码=管理密码,用户提供\ntoken(0600, read at start)\nSecret(host→db) swapped first\nTOKEN=$(gh auth token)\npassword = same as the admin UI\n",
    "mode": "0600"
   },
   "home/.netrc": {
@@ -189,7 +189,7 @@
          "severity": "high",
          "layer": "ai-agents",
          "title": {
-          "$regex": "^1 line"
+          "$regex": "^1 line\\(s\\) "
          }
         }
        ]
@@ -216,6 +216,11 @@
         "path": "~/.secrets/db",
         "kind": "secret-file",
         "mode": "0o600"
+       },
+       {
+        "path": "~/notes/MEMORY.md",
+        "kind": "notes",
+        "credential_like_lines": 1
        }
       ]
      }
