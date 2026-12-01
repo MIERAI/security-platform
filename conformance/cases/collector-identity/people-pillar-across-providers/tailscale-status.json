@@ -20,6 +20,12 @@
    "HostName": "server",
    "LastSeen": "{utc:-60}",
    "Online": true
+  },
+  "nodekey:d4": {
+   "Created": "{utc:-864000}",
+   "HostName": "never-seen",
+   "LastSeen": "0001-01-01T00:00:00Z",
+   "Online": false
   }
  },
  "Self": {

@@ -74,7 +74,7 @@ func fakeSTS(policies ...string) http.Handler {
 		var body string
 		switch action {
 		case "AssumeRoleWithWebIdentity":
-			body = "<Credentials><AccessKeyId>ASIACOLLECTORTEST000</AccessKeyId><SecretAccessKey>collector-secret</SecretAccessKey>" +
+			body = "<Credentials><AccessKeyId>fake-collector-key-id</AccessKeyId><SecretAccessKey>collector-secret</SecretAccessKey>" +
 				"<SessionToken>collector-session</SessionToken><Expiration>" + time.Now().Add(time.Hour).UTC().Format(time.RFC3339) +
 				"</Expiration></Credentials>"
 		case "GetCallerIdentity":

@@ -157,7 +157,7 @@ func checkAWSEngineEnv(t *testing.T, p Provider, endpoint string) {
 		env["AWS_ENDPOINT_URL"] != endpoint || env["AWS_SHARED_CREDENTIALS_FILE"] != devNull(runtime.GOOS) {
 		t.Fatalf("env %v args %+v", env, args)
 	}
-	assertNoSecretFiles(t, dir, "ASIA", "test-secret", "test-session")
+	assertNoSecretFiles(t, dir, "fake-access-key-id", "test-secret", "test-session")
 	conf, rerr := os.ReadFile(env["AWS_CONFIG_FILE"])
 	if rerr != nil || !strings.Contains(strings.ReplaceAll(string(conf), `"`, ""), "credential_process = /opt/sp/bin/sp cloud credential-process ") {
 		t.Fatalf("profile %q %v", conf, rerr)

@@ -36,16 +36,23 @@ ROTATABLE = {"oauth_token", "pat_classic", "pat_fine_grained", "api_key", "kube_
 
 
 def ts(s):
+    """Seconds since the epoch, or None when absent or unreadable. Go's zero time ("0001-01-01T00:00:00Z", which
+    `tailscale status --json` prints for a peer never seen) means "unknown", and a year the C library cannot convert
+    (OverflowError) is unreadable rather than a crash of the whole collector."""
     if not s:
         return None
     s = str(s)
+    if s.startswith("0001-01-01"):
+        return None
     try:
         return time.mktime(time.strptime(s[:19], "%Y-%m-%dT%H:%M:%S")) - time.timezone
     except ValueError:
         try:
             return time.mktime(time.strptime(s[:10], "%Y-%m-%d")) - time.timezone
-        except ValueError:
+        except (ValueError, OverflowError):
             return None
+    except OverflowError:
+        return None
 
 
 def checks(c, snap, cfg, now, ev):

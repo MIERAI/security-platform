@@ -167,12 +167,20 @@ class Checks(unittest.TestCase):
                 idp.provider({"type": t}).collect()
 
 
+class Timestamps(unittest.TestCase):
+    def test_go_zero_time_is_unknown_not_a_crash(self):
+        # `tailscale status --json` prints Go's zero time for a peer never seen; mktime() of year 1 overflows on macOS
+        self.assertIsNone(collector.ts("0001-01-01T00:00:00Z"))
+        self.assertIsNone(collector.ts("0001-01-01"))
+        self.assertEqual(collector.ts("2026-01-02T03:04:05Z") - collector.ts("2026-01-02"), 3 * 3600 + 4 * 60 + 5)
+
+
 class TailscaleAdapter(unittest.TestCase):
     def test_oauth_read_only_and_file_modes(self):
         d = tempfile.mkdtemp()
         try:
             sec = os.path.join(d, "client.secret")
-            open(sec, "w").write("tskey-client-NEVER-LOGGED\n")
+            open(sec, "w").write("fake-oauth-client-secret\n")
             os.chmod(sec, 0o644)
             cfg = {"type": "tailscale", "oauth_client_id": "cid", "oauth_client_secret_file": sec}
             t = idp.Tailscale(cfg)
@@ -187,7 +195,7 @@ class TailscaleAdapter(unittest.TestCase):
                 "/tailnet/-/users": {"users": [{"loginName": "u@example.com", "role": "owner"}]},
                 "/tailnet/-/acl": {"acls": [{"action": "accept", "src": ["*"], "dst": ["*:*"]}]}}[path]
             s = t.collect()
-            self.assertEqual(seen, [("cid", "tskey-client-NEVER-LOGGED")])
+            self.assertEqual(seen, [("cid", "fake-oauth-client-secret")])
             self.assertEqual(s["covered"], ["identity-provider:tailscale"])
             self.assertEqual(s["policies"][0]["value"], True)
             self.assertNotIn("NEVER-LOGGED", json.dumps(s))
