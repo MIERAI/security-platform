@@ -97,7 +97,7 @@ func awsError(code, msg string) string {
 }
 
 func awsCreds(role string) string {
-	return "<Credentials><AccessKeyId>ASIATESTTESTTESTTEST</AccessKeyId><SecretAccessKey>test-secret</SecretAccessKey>" +
+	return "<Credentials><AccessKeyId>fake-access-key-id-test</AccessKeyId><SecretAccessKey>test-secret</SecretAccessKey>" +
 		"<SessionToken>test-session-" + role + "</SessionToken><Expiration>" +
 		time.Now().Add(time.Hour).UTC().Format(time.RFC3339) + "</Expiration></Credentials>" +
 		"<AssumedRoleUser><Arn>arn:aws:sts::" + testAccount + ":assumed-role/" + role + "/sp</Arn><AssumedRoleId>X:sp</AssumedRoleId></AssumedRoleUser>"
