@@ -77,7 +77,10 @@ def tailscale_status():
                        "LastSeen": "2020-06-01T00:00:00Z", "Online": False},
         "nodekey:b2": {"HostName": "phone", "Created": "{utc:-864000}", "KeyExpiry": "{utc:+259200}",
                        "LastSeen": "{utc:-3600}", "Online": True},
-        "nodekey:c3": {"HostName": "server", "Created": "{utc:-8640000}", "LastSeen": "{utc:-60}", "Online": True}}}
+        "nodekey:c3": {"HostName": "server", "Created": "{utc:-8640000}", "LastSeen": "{utc:-60}", "Online": True},
+        # the CLI prints Go's zero time for a peer this node has never seen: unknown, not 2000 years dormant
+        "nodekey:d4": {"HostName": "never-seen", "Created": "{utc:-864000}", "LastSeen": "0001-01-01T00:00:00Z",
+                       "Online": False}}}
 
 
 def kubeconfig():
@@ -186,6 +189,7 @@ def people_case(h):
          "created_at": "2020-01-01T00:00:00Z", "updated_at": "2021-01-01T00:00:00Z", "location": "keyring"},
         {"id": "device/old-laptop", "kind": "device_key", "expires_at": "2021-01-01T00:00:00Z"},
         {"id": "device/phone"}, {"id": "device/server", "expires_at": None, "notes": "key expiry disabled"},
+        {"id": "device/never-seen", "last_used": "0001-01-01T00:00:00Z"},
         {"id": "kube:config.yaml/admin", "kind": "kube_client_cert", "expires_at": "2021-01-01T00:00:00Z",
          "scopes": ["system:masters", "dev-team"], "mode": "0o600", "notes": "groups = certificate O"},
         {"id": "kube:config.yaml/ci", "kind": "kube_token", "notes": "static bearer token"},
@@ -195,7 +199,7 @@ def people_case(h):
         {"id": "registry:registry.example", "notes": "inline auth in file"},
         {"id": "file:a.token", "kind": "token_file", "mode": "0o644", "age_days": {"$type": "number"}},
         {"id": "file:b.token", "mode": "0o600"}]
-    metrics = [{"name": "security_identity_credentials", "labels": {"kind": "device_key"}, "value": 3},
+    metrics = [{"name": "security_identity_credentials", "labels": {"kind": "device_key"}, "value": 4},
                {"name": "security_identity_credentials", "labels": {"kind": "registry"}, "value": 2},
                {"name": "security_identity_credentials", "labels": {"kind": "token_file"}, "value": 2},
                {"name": "security_identity_accounts", "value": 1}, {"name": "security_identity_mfa_unknown", "value": 1},
@@ -214,7 +218,7 @@ def people_case(h):
         {"file": ".svc-gh.calls", "not_regex": [GH_CANARY]}]
     h.write_case("collector-identity", "people-pillar-across-providers", {
         "title": "Code host (2FA unknown, org 2FA policy, unexpected collaborators, unused deploy keys, fork-PR approval, the "
-                 "token's age and scopes), overlay-network devices through the local CLI (expired, expiring, dormant), an "
+                 "token's age and scopes), overlay-network devices through the local CLI (expired, expiring, dormant, never seen), an "
                  "interface-only provider, local credential stores (kubeconfig certificate expiry and groups, static and exec "
                  "users, SSH keys, registry logins, token files and their modes): metadata only, read-only calls, no secret "
                  "value in any output; the second run revalidates every cached answer with its ETag",

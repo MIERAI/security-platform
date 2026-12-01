@@ -16,15 +16,21 @@ var (
 	dateRE = regexp.MustCompile(`^(\d{4})-(1[0-2]|0[1-9]|[1-9])-(3[01]|[12]\d|0[1-9]|[1-9]| [1-9])$`)
 )
 
+// goZeroDate starts Go's zero time.Time as JSON prints it ("0001-01-01T00:00:00Z").
+const goZeroDate = "0001-01-01"
+
 // stamp is the collector's ts(): the first 19 characters of str(v) as an ISO date-time, else the first 10 as a
 // date, read as UTC (the Python collector reads them as local time and subtracts the UTC offset; under TZ=UTC that is
-// the same). ok is false when v is falsy or neither form parses. A value of exactly the epoch is 0, which the checks,
-// like Python's, treat as absent.
+// the same). ok is false when v is falsy, Go's zero time, or neither form parses. A value of exactly the epoch is
+// 0, which the checks, like Python's, treat as absent.
 func stamp(v pyjson.Value) (float64, bool) {
 	if !truthy(v) {
 		return 0, false
 	}
 	s := pyStr(v)
+	if strings.HasPrefix(s, goZeroDate) {
+		return 0, false // Go's zero time: the tailscale CLI's "never seen", not a date 2000 years ago
+	}
 	if t, ok := parseStamp(dateTimeRE, cut(s, 19)); ok {
 		return t, true
 	}

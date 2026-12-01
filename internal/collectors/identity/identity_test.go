@@ -96,7 +96,7 @@ func TestStampIsPythonTs(t *testing.T) {
 	}{
 		{"2026-01-02T03:04:05Z", 1767323045, true}, {"2026-01-02T03:04:05.123+09:00", 1767323045, true},
 		{"2026-01-02", 1767312000, true}, {"2026-1-2", 1767312000, true}, {"", 0, false}, {nil, 0, false},
-		{"not a date", 0, false}, {"2026-13-01", 0, false},
+		{"not a date", 0, false}, {"2026-13-01", 0, false}, {"0001-01-01T00:00:00Z", 0, false}, {"0001-01-01", 0, false},
 	}
 	for _, tc := range tests {
 		got, ok := stamp(tc.in)

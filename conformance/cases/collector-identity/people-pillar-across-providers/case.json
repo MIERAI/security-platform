@@ -1,6 +1,6 @@
 {
  "component": "collector-identity",
- "title": "Code host (2FA unknown, org 2FA policy, unexpected collaborators, unused deploy keys, fork-PR approval, the token's age and scopes), overlay-network devices through the local CLI (expired, expiring, dormant), an interface-only provider, local credential stores (kubeconfig certificate expiry and groups, static and exec users, SSH keys, registry logins, token files and their modes): metadata only, read-only calls, no secret value in any output; the second run revalidates every cached answer with its ETag",
+ "title": "Code host (2FA unknown, org 2FA policy, unexpected collaborators, unused deploy keys, fork-PR approval, the token's age and scopes), overlay-network devices through the local CLI (expired, expiring, dormant, never seen), an interface-only provider, local credential stores (kubeconfig certificate expiry and groups, static and exec users, SSH keys, registry logins, token files and their modes): metadata only, read-only calls, no secret value in any output; the second run revalidates every cached answer with its ETag",
  "contract": "collector-protocol/1.0 / findings/1.2",
  "origin": "collectors/identity/collector.py; tests/test_identity.py",
  "services": [
@@ -335,6 +335,10 @@
         "notes": "key expiry disabled"
        },
        {
+        "id": "device/never-seen",
+        "last_used": "0001-01-01T00:00:00Z"
+       },
+       {
         "id": "kube:config.yaml/admin",
         "kind": "kube_client_cert",
         "expires_at": "2021-01-01T00:00:00Z",
@@ -395,7 +399,7 @@
        "labels": {
         "kind": "device_key"
        },
-       "value": 3
+       "value": 4
       },
       {
        "name": "security_identity_credentials",
