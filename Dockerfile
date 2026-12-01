@@ -50,7 +50,7 @@ ENTRYPOINT ["/usr/local/bin/sp"]
 CMD ["version"]
 
 # ---- the runner image (default target) --------------------------------------------------------------------------
-FROM python:3.13-slim@sha256:6d68eb6310a906f26c7638eb6ea7557d4261662df3181af2f80f1f9a7e34c549
+FROM python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e
 ARG TARGETARCH=amd64
 ARG KUBECTL_VERSION=v1.36.5
 ARG KUBECTL_SHA256_amd64=33bc88a24c3b09cf55bfd59e6ca977881b61fc3f25ab65bc80c65b430248648e
