@@ -4,6 +4,15 @@ Components are versioned independently (docs/design.md §5). Entries name the co
 
 ## Unreleased
 
+- **collectors/secrets-files 0.3.1** (the target-side `scan.py`, shared by the Python and Go collectors): a notes /
+  memory line counts as holding a credential only when a keyword is followed by a VALUE - 8+ ASCII credential
+  characters ending at white space or punctuation, or alone in parentheses - the rule the agent-claude-code collector
+  already applies to the same memory files. Before, any 3 characters after `password|token|secret|密码|...` and `:`,
+  `=` or `(` counted, so prose ("密码=管理密码", "token(0600, read at start)", "Secret(host->db) swapped first") raised
+  `secret.credential_in_notes` (high) and failed `people.agent-memory-clean`, while the agent collector found nothing
+  in the same files. The un-separated form (`密码 abc123;`) is unchanged. Conformance `metadata-only-local-scan` has
+  such prose lines next to the one real value.
+
 - **Go collectors: one document package, one exec adapter** (no change to any document, evidence, inventory, metric
   or conformance result): the findings-document builders `spdoc`, `collkit` and the cloud collector's own `Document`
   (with its private JSON writer `cloud/pyjson`) are folded into `internal/collectors/rundoc`, which every Go collector

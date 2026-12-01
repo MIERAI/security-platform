@@ -23,7 +23,7 @@ import (
 )
 
 // Version is the collector's version (collectors/secrets-files/VERSION; a test keeps them equal).
-const Version = "0.3.0"
+const Version = "0.3.1"
 
 const (
 	scanTimeout  = 600 * time.Second
